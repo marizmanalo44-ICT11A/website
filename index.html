@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mariz</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Basic styling */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #fddde6; /* Match the pink background */
+            color: #333;
+        }
+
+        header {
+            background-color: #fddde6; /* Match the pink background */
+            color: white;
+            padding: 1em 0;
+            text-align: center;
+        }
+
+        .menu ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+        }
+
+        .menu ul li {
+            margin: 0 1em;
+        }
+
+        .menu ul li a {
+            color: #333; /* Change link color to black */
+            text-decoration: none;
+            padding: 0.5em 1em;
+            border-radius: 5px;
+            transition: background-color 0.3s;
+        }
+
+        .menu ul li a:hover {
+            background-color: #ddd; /* Keep your existing hover color */
+            color: black;
+        }
+
+        /* Animation for "Home" link */
+        .menu ul li a[href*='home-content'] {
+            transition: color 0.3s ease; /* Smooth transition for color change */
+        }
+
+        .menu ul li a[href*='home-content']:hover {
+            color: #007bff; /* Change color on hover */
+        }
+
+        main {
+            padding: 20px;
+        }
+
+        /* Home content styles with animations */
+        #home-content {
+            text-align: center;
+        }
+
+        #home-content h2 {
+            font-size: 50px;
+            position: relative;
+            left: -500px; /* Start off-screen to the left */
+            animation: slideIn 1s forwards; /* Animate into view */
+        }
+
+        #home-content p {
+            position: relative;
+            bottom: -200px; /* Start off-screen to the bottom */
+            opacity: 0; /* Make it invisible */
+            animation: fadeInUp 1s forwards; /* Animate into view */
+            animation-delay: 0.5s; /* Start after the heading */
+        }
+
+        @keyframes slideIn {
+            from {
+                left: -500px;
+                opacity: 0;
+            }
+            to {
+                left: 0;
+                opacity: 1;
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                bottom: -200px;
+                opacity: 0;
+            }
+            to {
+                bottom: 0;
+                opacity: 1;
+            }
+        }
+
+        #home-content img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px;
+            margin-bottom: 1em;
+        }
+
+        /* Education content image styles */
+        #education-content figure {
+            position: relative;
+            bottom: -200px;
+            opacity: 0;
+            animation: fadeInUp 1s forwards;
+            animation-delay: 0.5s; /* Stagger the animation */
+        }
+
+        #education-content figure:nth-child(2) {
+            animation-delay: 0.7s; /* Stagger the animation */
+        }
+
+        #education-content figure:nth-child(3) {
+            animation-delay: 0.9s; /* Stagger the animation */
+        }
+
+        #education-content figure:nth-child(4) {
+            animation-delay: 1.1s; /* Stagger the animation */
+        }
+
+        #education-content figure img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px;
+        }
+
+        /* Skills content - Card layout */
+        #skills-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .skill-card {
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.15);
+            padding: 1em;
+            margin: 1em;
+            width: 80%; /* Adjust as needed */
+            text-align: center;
+        }
+
+        .skill-card h3 {
+            color: #007bff;
+        }
+
+        /* General list styles */
+        ul {
+            list-style-type: square;
+            padding-left: 20px;
+        }
+
+        /* Contact Form Styles - Keeping it consistent */
+        #contact-form {
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.15);
+            padding: 20px;
+            margin-top: 20px;
+        }
+
+        #contact-form label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: #333; /* Consistent text color */
+        }
+
+        #contact-form input[type="text"],
+        #contact-form input[type="email"],
+        #contact-form textarea {
+            width: 100%;
+            padding: 8px;
+            margin-bottom: 15px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            box-sizing: border-box; /* Important for padding and border */
+            color: #333; /* Consistent text color */
+        }
+
+        #contact-form textarea {
+            resize: vertical; /* Allow vertical resizing */
+        }
+
+        #contact-form button {
+            background-color: #007bff; /* Your existing button color */
+            color: white;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        #contact-form button:hover {
+            background-color: #0056b3;
+        }
+
+        /* Author Information Styles */
+        #author-info {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-top: 20px;
+        }
+
+        .author-card {
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.15);
+            padding: 1em;
+            margin: 1em;
+            width: 300px; /* Adjust as needed */
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+
+        .author-card:hover {
+            transform: scale(1.05);
+        }
+
+        .author-card h3 {
+            color: #007bff;
+        }
+
+        .author-card p {
+            margin: 0.5em 0;
+        }
+
+        /* Contact Info Styles */
+        #contact-info {
+            margin-top: 20px;
+            text-align: left;
+        }
+
+        #contact-info p {
+            margin-bottom: 0.5em;
+            font-size: 16px;
+        }
+
+        #contact-info a {
+            color: #007bff; /* Link color */
+            text-decoration: none;
+        }
+
+        #contact-info a:hover {
+            text-decoration: underline;
+        }
+
+        .contact-icon {
+            margin-right: 0.5em;
+            font-size: 18px;
+            color: #007bff; /* Icon color */
+        }
+
+    </style>
+    <script>
+        function showContent(contentId) {
+            var contentDivs = document.querySelectorAll('main > div');
+            for (var i = 0; i < contentDivs.length; i++) {
+                contentDivs[i].style.display = 'none';
+            }
+            document.getElementById(contentId).style.display = 'block';
+        }
+    </script>
+</head>
+<body>
+    <header>
+        <nav class="menu">
+            <ul>
+                <li><a href="#" onclick="showContent('home-content')">HOME</a></li>
+                <li><a href="#" onclick="showContent('about-content')">ABOUT/CONTACT</a></li>
+                <li><a href="#" onclick="showContent('education-content')">MOTIVATION</a></li>
+                <li><a href="#" onclick="showContent('skills-content')">SKILLS</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main>
+        <div id="home-content">
+            <h2 style="font-size: 50px;">Welcome to My Website!</h2>
+            <img src="mariz.jpg" alt="My Picture" style="height: 300px; width: 10%;">
+            <p><mark>This Website is all about my hobbies, and doing for all the entire day of my life.</mark></p>
+            <p style="font-size: 30px;">I am Mica Mariz M. Manalo, Currently studying at San Nicholas</p>
+            <p style="font-size: 30px;">I'm in Grade 11 and my section is ICT 11-A</p>
+            <p style="font-size: 30px;">My last 3 years, I studied at Eastern Bacoor National High School</p>
+        </div>
+
+        <div id="about-content" style="display: none;">
+            <h2 style="font-size: 60px;"><b>Contact Me:</b></h2>
+
+            <!-- Contact Form -->
+            <div id="contact-form">
+                <form action="#" method="post">  <!-- Replace # with your form submission URL -->
+                    <label for="name">Name:</label>
+                    <input type="text" id="name" name="name" placeholder="Your Name">
+
+                    <label for="email">Email:</label>
+                    <input type="email" id="email" name="email" placeholder="Your Email">
+
+                    <label for="message">Message:</label>
+                    <textarea id="message" name="message" rows="4" placeholder="Your Message"></textarea>
+
+                    <button type="submit">Send Message</button>
+                </form>
+            </div>
+
+            <div id="contact-info">
+                <p><span class="contact-icon">Number:</span>+63 09514928568</p>
+                <p><span class="contact-icon">Email:</span><a href="mailto:marizmanalo44@gmail.com">marizmanalo44@gmail.com</a></p>
+                <p><span class="contact-icon">Facebook:</span><a href="https://www.facebook.com/share/1FtiyX8Bdw/" target="_blank">Visit me on Facebook</a></p>
+            </div>
+
+            <br><br><br>
+
+            <p style="font-size: 60px;"><b>AUTHOR INFORMATION:</b></p>
+            <div id="author-info">
+                <div class="author-card">
+                    <h3>Introvert</h3>
+                    <p>Prefers quiet and solitude.</p>
+                </div>
+                <div class="author-card">
+                    <h3>Doesn't Like Spicy Foods</h3>
+                    <p>Sensitive to spicy flavors.</p>
+                </div>
+                <div class="author-card">
+                    <h3>Hates Insects</h3>
+                    <p>Has a strong aversion to bugs.</p>
+                </div>
+                <div class="author-card">
+                    <h3>Hobbies: Listening to Music and Sleeping</h3>
+                    <p>Enjoys relaxing activities.</p>
+                </div>
+                <div class="author-card">
+                    <h3>Comfort Food: Gummies and Mallows</h3>
+                    <p>Loves sweet treats.</p>
+                </div>
+                <div class="author-card">
+                    <h3>Not a Friendly Type</h3>
+                    <p>Takes time to warm up to others.</p>
+                </div>
+                <div class="author-card">
+                    <h3>Graduate in G10 with Honors (Rank 6)</h3>
+                    <p>Achieved academic success.</p>
+                </div>
+            </div>
+
+            
+        </div>
+
+        <div id="education-content" style="display: none;">
+            <h2 style="font-size: 70px;">My Motivation in Education</h2>
+            <div style="display: flex; flex-wrap: wrap; justify-content: flex-start;">
+                <figure style="width: 300px; margin: 10px; text-align: center;">
+                    <img src="winner.jpg" alt="Champion in Festival Dance" style="height: 300px; width: 100%;">
+                    <figcaption style="text-align: center;"><b>Champion in Festival Dance</b></figcaption>
+                </figure>
+                <figure style="width: 300px; margin: 10px; text-align: center;">
+                    <img src="pets.jpg" alt="My Baby Cats" style="height: 300px; width: 100%;">
+                    <figcaption style="text-align: center;"><b>Baby Cats</b></figcaption>
+                </figure>
+                <figure style="width: 300px; margin: 10px; text-align: center;">
+                    <img src="mama.jpg" alt="My Mama" style="height: 300px; width: 100%;">
+                    <figcaption style="text-align: center;"><b>Mama</b></figcaption>
+                </figure>
+                <figure style="width: 300px; margin: 10px; text-align: center;">
+                    <img src="papa.jpg" alt="My Papa" style="height: 300px; width: 100%;">
+                    <figcaption style="text-align: center;"><b>Papa</b></figcaption>
+                </figure>
+            </div>
+        </div>
+
+       <div id="skills-content" style="display: none;">
+            <h2 style="font-size: 60px;">My Skills</h2>
+            <div class="skill-card">
+                <p style="color: rgb(47, 48, 48); font-size: 40px;">Well this skills of mine will based on how i handle my members when we do a Group Activities</p>
+            </div>
+            <div class="skill-card">
+                <B style="font-size: 60px;">Check out My Skills Everyone!</B>
+            </div>
+            <div class="skill-card">
+                <i style="font-size: 20px;"><mark>---I CAN SPEAK INFRONT OF THE PEOPLE---</mark></i>
+            </div>
+        </div>
+    </main>
+</body>
+</html>
